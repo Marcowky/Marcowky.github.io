@@ -1,7 +1,7 @@
 # hugo server --ignoreCache
 
 baseURL: https://marcowky.github.io/
-languageCode: en-us
+locale: en-us
 title: Marco's Nonsense
 theme: ["PaperMod"]
 
@@ -120,3 +120,7 @@ services:
     disableInlineCSS: true
   x:
     disableInlineCSS: true
+
+security:
+  http:
+    proxyFromEnvironment: true
