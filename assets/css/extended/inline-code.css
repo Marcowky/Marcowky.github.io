@@ -1,0 +1,7 @@
+/* Inline code styling matching PaperMod .post-tags */
+.post-content :not(pre) > code,
+.md-content :not(pre) > code {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
