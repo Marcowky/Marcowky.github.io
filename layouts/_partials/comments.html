@@ -1,0 +1,37 @@
+{{- if and site.Params.comments (ne .Params.comments false) }}
+{{- with site.Params.giscus }}
+{{- if and .repo .repoId .category .categoryId }}
+<div class="giscus" style="margin-top: var(--content-gap);"></div>
+<script>
+  (() => {
+    const getTheme = () => document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    const s = document.createElement("script");
+    s.src = "https://giscus.app/client.js";
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    const attrs = {
+      "data-repo": {{ .repo }},
+      "data-repo-id": {{ .repoId }},
+      "data-category": {{ .category }},
+      "data-category-id": {{ .categoryId }},
+      "data-mapping": {{ .mapping | default "pathname" }},
+      "data-strict": {{ .strict | default "0" }},
+      "data-reactions-enabled": {{ .reactionsEnabled | default "1" }},
+      "data-emit-metadata": {{ .emitMetadata | default "0" }},
+      "data-input-position": {{ .inputPosition | default "top" }},
+      "data-theme": getTheme(),
+      "data-lang": {{ .lang | default "en" }},
+      "data-loading": "lazy",
+    };
+    Object.entries(attrs).forEach(([k, v]) => s.setAttribute(k, v));
+    document.querySelector(".giscus").appendChild(s);
+
+    new MutationObserver(() => {
+      const iframe = document.querySelector("iframe.giscus-frame");
+      iframe?.contentWindow?.postMessage({ giscus: { setConfig: { theme: getTheme() } } }, "https://giscus.app");
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  })();
+</script>
+{{- end }}
+{{- end }}
+{{- end }}

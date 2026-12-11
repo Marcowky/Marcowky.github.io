@@ -86,7 +86,18 @@ params: # 主题核心参数
   ShowPageNums: true # 是否在列表底部显示页码。
   ShowToc: true # 是否在文章详情页默认显示目录。
   # Front matter keys to hide in the Properties block.
-  # comments: false
+  comments: true # 全局评论开关：true 开启 Giscus 评论，false 完全关闭整个评论功能与界面。
+  giscus:
+    repo: "Marcowky/Marcowky.github.io"
+    repoId: "R_kgDOLkvAow"
+    category: "Announcements"
+    categoryId: "DIC_kwDOLkvAo84DNLqo"
+    mapping: "pathname"
+    strict: "0"
+    reactionsEnabled: "1"
+    emitMetadata: "0"
+    inputPosition: "top"
+    lang: "en"
   math: true # 是否启用数学公式支持（通过 MathJax 渲染）。
   propertiesHide: ["lastmod"]
   hiddenTags:
