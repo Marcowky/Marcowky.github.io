@@ -1,0 +1,11 @@
+{{- if (and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search")) }}
+<style>
+  .medium-zoom-overlay { z-index: 100; }
+  .medium-zoom-image--opened { z-index: 101; }
+</style>
+<script
+  defer
+  src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"
+  onload="mediumZoom(Array.from(document.querySelectorAll('.post-single .post-content img')).filter(img => !img.closest('a')), { margin: 24, background: 'var(--theme)' });"
+></script>
+{{- end }}

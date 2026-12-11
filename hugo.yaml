@@ -2,6 +2,7 @@
 
 baseURL: https://marcowky.github.io/
 locale: en-us
+hasCJKLanguage: true # 启用中日韩字符统计，修复中英文混排的字数与阅读时间计算。
 title: Marco's Nonsense
 theme: ["PaperMod"]
 
@@ -80,7 +81,7 @@ params: # 主题核心参数
   ShowCodeCopyButtons: true # 代码块是否显示“复制”按钮。
   # ShowRssButtonInSectionTermList: true # 在分类列表页是否显示 RSS 订阅图标。
   # ShowAllPagesInArchive: true # 在归档页是否显示所有页面。
-  # ShowReadingTime: true # 是否显示预计阅读时间。
+  ShowReadingTime: true # 是否显示预计阅读时间。
   ShowPostNavLinks: true # 文章底部是否显示“上一篇/下一篇”导航。
   ShowPageNums: true # 是否在列表底部显示页码。
   ShowToc: true # 是否在文章详情页默认显示目录。
