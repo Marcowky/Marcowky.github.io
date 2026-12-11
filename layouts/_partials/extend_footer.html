@@ -1,4 +1,5 @@
-{{- if (and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search")) }}
+{{- $isPost := and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") }}
+{{- if $isPost }}
 <style>
   .medium-zoom-overlay { z-index: 100; }
   .medium-zoom-image--opened { z-index: 101; }
@@ -9,3 +10,26 @@
   onload="mediumZoom(Array.from(document.querySelectorAll('.post-single .post-content img')).filter(img => !img.closest('a')), { margin: 24, background: 'var(--theme)' });"
 ></script>
 {{- end }}
+
+<script>
+  (() => {
+    const footer = document.querySelector("footer.footer");
+    if (footer) {
+      footer.insertAdjacentHTML(
+        "beforeend",
+        '<span id="vercount_container_site_pv" style="display:none;white-space:nowrap">&nbsp;·&nbsp;Views <span id="vercount_value_site_pv"></span></span>'
+      );
+    }
+    {{- if $isPost }}
+    const meta = document.querySelector(".post-single .post-header .post-meta");
+    if (meta) {
+      const pv = document.createElement("span");
+      pv.id = "vercount_container_page_pv";
+      pv.style.display = "none";
+      pv.innerHTML = '&nbsp;·&nbsp;<span id="vercount_value_page_pv"></span> views';
+      meta.insertBefore(pv, meta.querySelector("details"));
+    }
+    {{- end }}
+  })();
+</script>
+<script defer src="https://events.vercount.one/js"></script>
