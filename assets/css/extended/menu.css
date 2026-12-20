@@ -1,0 +1,4 @@
+/* About links to the homepage, where PaperMod marks it active. */
+#menu li:has(a[title="About"] .active) {
+    display: none;
+}
