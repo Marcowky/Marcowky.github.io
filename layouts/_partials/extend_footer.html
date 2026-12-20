@@ -1,3 +1,17 @@
+{{- if eq .Layout "search" }}
+{{- with where site.Taxonomies.tags.Alphabetical "Name" "not in" (partial "hidden_tags.html" .) }}
+<template id="search-tags">
+  <h2>Tags</h2>
+  <ul class="terms-tags">
+    {{- range . }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <sup>{{ .Count }}</sup></a></li>
+    {{- end }}
+  </ul>
+</template>
+<script>document.querySelector("#searchbox").after(document.querySelector("#search-tags").content);</script>
+{{- end }}
+{{- end }}
+
 {{- $isPost := and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") }}
 {{- if $isPost }}
 <style>

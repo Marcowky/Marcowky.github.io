@@ -45,19 +45,19 @@ menu: # 主导航栏菜单
     - name: Posts
       url: /posts/
       weight: 10
-    - name: Archive
-      url: /archives/
-      weight: 20
+    # - name: Archive
+    #   url: /archives/
+    #   weight: 20
     - name: Search
       url: /search/
       weight: 30
-    - name: Tags
-      url: /tags/
-      weight: 40
+    # - name: Tags
+    #   url: /tags/
+    #   weight: 40
     - name: About
       title: About
       pageRef: /
-      weight: 50
+      weight: 5
 
 outputs: # 输出格式
   home:
